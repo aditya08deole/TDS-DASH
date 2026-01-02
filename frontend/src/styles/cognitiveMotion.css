@@ -1,0 +1,595 @@
+/**
+ * Cognitive Load Reduction & Focus-Guidance Motion System Styles
+ * 
+ * Core Principle: Motion reduces thinking, doesn't add to it
+ * All animations guide attention and prevent errors
+ */
+
+/* ============================================
+   Progressive Disclosure
+   ============================================ */
+
+.progressive-disclosure {
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--card-border, #e0e0e0);
+  border-radius: 8px;
+  padding: 16px;
+  transition: box-shadow 300ms ease;
+}
+
+.progressive-disclosure:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.disclosure-summary {
+  margin-bottom: 12px;
+}
+
+.disclosure-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-secondary, #666);
+  transition: all 200ms ease;
+}
+
+.disclosure-toggle:hover:not(:disabled) {
+  background: var(--hover-background, #f5f5f5);
+  border-color: var(--border-hover, #bbb);
+}
+
+.disclosure-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-icon {
+  transition: transform 300ms ease;
+  font-size: 12px;
+}
+
+.toggle-icon[data-expanded="true"] {
+  transform: rotate(0deg);
+}
+
+.toggle-icon[data-expanded="false"] {
+  transform: rotate(-90deg);
+}
+
+.disclosure-content {
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.sequential-content > * {
+  opacity: 0;
+  transition: opacity 350ms ease-out-cubic;
+}
+
+/* ============================================
+   Focus Dimming
+   ============================================ */
+
+.focus-dimming-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.focusable-card {
+  position: relative;
+  padding: 16px;
+  background: var(--card-background, #ffffff);
+  border: 2px solid var(--card-border, #e0e0e0);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 500ms ease-in-out-quad;
+  transform-origin: center;
+}
+
+.focusable-card:hover {
+  border-color: var(--border-hover, #2196f3);
+}
+
+.focusable-card.focused {
+  border-color: var(--focus-color, #2196f3);
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+  z-index: 10;
+  transform: scale(1.02);
+}
+
+.focus-indicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 8px;
+  background: var(--focus-color, #2196f3);
+  color: white;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.focus-clear-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--background-tertiary, #f5f5f5);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 200ms ease;
+  align-self: flex-end;
+}
+
+.focus-clear-button:hover {
+  background: var(--background-secondary, #e0e0e0);
+}
+
+.clear-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ============================================
+   Error Prevention
+   ============================================ */
+
+.error-prevention-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+  position: relative;
+}
+
+.error-prevention-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Risk Levels */
+.error-prevention-button.risk-low-risk {
+  background: var(--success-color, #4caf50);
+  color: white;
+}
+
+.error-prevention-button.risk-medium-risk {
+  background: var(--warning-color, #ff9800);
+  color: white;
+}
+
+.error-prevention-button.risk-high-risk {
+  background: var(--danger-color, #f44336);
+  color: white;
+}
+
+.error-prevention-button.risk-critical {
+  background: var(--critical-color, #d32f2f);
+  color: white;
+  border-color: var(--critical-dark, #b71c1c);
+}
+
+/* Variants */
+.error-prevention-button.variant-primary {
+  background: var(--primary-color, #2196f3);
+  color: white;
+}
+
+.error-prevention-button.variant-danger {
+  background: var(--danger-color, #f44336);
+  color: white;
+}
+
+.error-prevention-button.variant-warning {
+  background: var(--warning-color, #ff9800);
+  color: white;
+}
+
+.risk-icon {
+  font-size: 16px;
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.processing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 600ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Affected Elements */
+.affected-element {
+  transition: outline 600ms ease-out-cubic;
+}
+
+/* Confirmation Dialog */
+.confirmation-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fade-in 200ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.confirmation-dialog {
+  background: var(--card-background, #ffffff);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: slide-up 300ms ease-out-cubic;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.dialog-title {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary, #333);
+}
+
+.dialog-message {
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary, #666);
+}
+
+.affected-count {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: var(--background-tertiary, #f5f5f5);
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.count-label {
+  font-size: 13px;
+  color: var(--text-secondary, #666);
+}
+
+.count-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary, #333);
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.dialog-cancel {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.dialog-cancel:hover {
+  background: var(--background-tertiary, #f5f5f5);
+}
+
+/* ============================================
+   Sequential Attention Guide
+   ============================================ */
+
+.sequential-attention-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sequential-layer {
+  opacity: 0;
+  transform: translateY(12px);
+  position: relative;
+}
+
+.sequential-layer.required-reading::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--required-color, #2196f3);
+  border-radius: 2px;
+}
+
+.required-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--required-color, #2196f3);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Incident Detail View */
+.incident-detail-view {
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--card-border, #e0e0e0);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.incident-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color, #e0e0e0);
+}
+
+.incident-title h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary, #333);
+}
+
+.incident-id {
+  font-size: 14px;
+  color: var(--text-tertiary, #999);
+  font-family: monospace;
+}
+
+.incident-severity {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.severity-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary, #666);
+}
+
+.severity-value {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.severity-emergency .severity-value {
+  background: var(--emergency-color, #d32f2f);
+  color: white;
+}
+
+.severity-critical .severity-value {
+  background: var(--critical-color, #f44336);
+  color: white;
+}
+
+.severity-major .severity-value {
+  background: var(--major-color, #ff9800);
+  color: white;
+}
+
+.severity-warning .severity-value {
+  background: var(--warning-color, #ffc107);
+  color: #333;
+}
+
+.incident-location {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.location-label {
+  font-weight: 600;
+  color: var(--text-secondary, #666);
+}
+
+.location-value {
+  color: var(--text-primary, #333);
+}
+
+.location-timestamp {
+  margin-left: auto;
+  color: var(--text-tertiary, #999);
+  font-size: 13px;
+}
+
+.incident-description {
+  padding: 16px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary, #666);
+}
+
+.incident-diagnostics,
+.incident-actions {
+  padding: 16px 0;
+}
+
+.incident-diagnostics h3,
+.incident-actions h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary, #333);
+}
+
+/* ============================================
+   Quiet State - No Motion
+   ============================================ */
+
+[data-cognitive-motion].quiet-state {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .progressive-disclosure,
+  .focusable-card,
+  .error-prevention-button,
+  .sequential-layer {
+    transition: none !important;
+  }
+
+  .disclosure-content {
+    height: auto !important;
+    opacity: 1 !important;
+  }
+
+  .sequential-layer {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================
+   Dark Mode Support
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  .progressive-disclosure,
+  .focusable-card,
+  .incident-detail-view,
+  .confirmation-dialog {
+    background: var(--card-background-dark, #2a2a2a);
+    border-color: var(--card-border-dark, #444);
+  }
+
+  .disclosure-toggle {
+    border-color: var(--border-dark, #555);
+    color: var(--text-secondary-dark, #ccc);
+  }
+
+  .disclosure-toggle:hover:not(:disabled) {
+    background: var(--hover-background-dark, #3a3a3a);
+  }
+
+  .incident-title h2,
+  .dialog-title {
+    color: var(--text-primary-dark, #eee);
+  }
+
+  .incident-description,
+  .dialog-message {
+    color: var(--text-secondary-dark, #ccc);
+  }
+
+  .incident-id,
+  .location-timestamp {
+    color: var(--text-tertiary-dark, #888);
+  }
+}
+
+/* ============================================
+   Print Styles - No Motion
+   ============================================ */
+
+@media print {
+  [data-cognitive-motion] {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .disclosure-content {
+    display: block !important;
+    height: auto !important;
+  }
+
+  .focus-clear-button,
+  .disclosure-toggle,
+  .confirmation-dialog-overlay {
+    display: none !important;
+  }
+}

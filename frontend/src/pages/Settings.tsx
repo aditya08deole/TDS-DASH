@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useAuthStore } from '../store/useAuthStore';
-import { Save, RotateCcw, Shield, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { usePermissions } from '../hooks/usePermissions';
+import { Save, RotateCcw, Shield, AlertCircle, CheckCircle2, Lock } from 'lucide-react';
 
 const Settings: React.FC = () => {
   const { settings, saveSettings, resetToDefaults, loadSettings } = useSettingsStore();
   const { user } = useAuthStore();
+  const { isAdmin } = usePermissions();
   const [tdsThreshold, setTdsThreshold] = useState(settings.tdsThreshold);
   const [alertEmail, setAlertEmail] = useState(settings.alertEmail);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'success' | 'error'>('idle');
@@ -26,9 +28,6 @@ const Settings: React.FC = () => {
       setAlertEmail(settings.alertEmail);
     }
   }, [settings, isEditing]);
-
-  // Admin-only check
-  const isAdmin = user?.role === 'admin';
 
   const handleSave = async () => {
     if (!isAdmin) return;
@@ -87,9 +86,24 @@ const Settings: React.FC = () => {
   return (
     <div className="max-w-4xl lg:max-w-5xl space-y-8">
       <div className="flex justify-between items-center">
-        <div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-[#E5E7EB]">System Calibration</h2>
-          <p className="text-[#9CA3AF] mt-2">Configure thresholds and alert settings (Global - synced across all devices)</p>
+        <div className="flex items-center gap-4">
+          <div>
+            <div className="flex items-center gap-3">
+              <h2 className="text-3xl lg:text-4xl font-bold text-[#E5E7EB]">System Calibration</h2>
+              <div 
+                className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold"
+                style={{
+                  backgroundColor: 'var(--brand-primary-bg)',
+                  color: 'var(--brand-primary)',
+                  border: '1px solid var(--brand-primary)'
+                }}
+              >
+                <Shield className="w-3.5 h-3.5" />
+                ADMIN ONLY
+              </div>
+            </div>
+            <p className="text-[#9CA3AF] mt-2">Configure thresholds and alert settings (Global - synced across all devices)</p>
+          </div>
         </div>
         {saveStatus === 'success' && (
           <div className="flex items-center gap-2 bg-[#22C55E]/10 border border-[#22C55E]/30 text-[#22C55E] px-4 py-2 rounded-lg">

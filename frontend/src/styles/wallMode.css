@@ -1,0 +1,307 @@
+/**
+ * Wall Mode Styles
+ * Optimized for large-format, distance viewing
+ */
+
+/* Base Container */
+.wall-mode-container {
+  width: 100%;
+  min-height: 100vh;
+  background: #1a1a1a;
+  color: #ffffff;
+  position: relative;
+}
+
+/* Wall Mode Controls */
+.wall-mode-controls {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wall-mode-toggle {
+  padding: 12px 20px;
+  background: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.wall-mode-toggle:hover {
+  background: #1976d2;
+}
+
+.wall-mode-duration {
+  font-size: 12px;
+  color: #9e9e9e;
+}
+
+/* System Health Indicator */
+.wall-system-health {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  padding: 20px 32px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.health-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+
+.health-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Health States */
+.wall-system-health.health-normal {
+  border: 2px solid #4caf50;
+}
+
+.wall-system-health.health-normal .health-value {
+  color: #4caf50;
+}
+
+.wall-system-health.health-degraded {
+  border: 2px solid #ff9800;
+}
+
+.wall-system-health.health-degraded .health-value {
+  color: #ff9800;
+}
+
+.wall-system-health.health-critical {
+  border: 2px solid #f44336;
+}
+
+.wall-system-health.health-critical .health-value {
+  color: #f44336;
+}
+
+/* Wall Mode Active State */
+.wall-mode-active {
+  background: #000000;
+}
+
+.wall-mode-active .wall-system-health {
+  top: 48px;
+  left: 48px;
+  padding: 32px 48px;
+}
+
+.wall-mode-active .health-label {
+  font-size: 18px;
+}
+
+.wall-mode-active .health-value {
+  font-size: 42px;
+}
+
+/* Wall Content */
+.wall-content {
+  padding: 120px 48px 48px 48px;
+}
+
+.wall-mode-active .wall-content {
+  padding: 180px 72px 72px 72px;
+}
+
+/* Typography Scaling */
+.wall-mode-active h1 {
+  font-size: 3.5rem;
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.wall-mode-active h2 {
+  font-size: 2.5rem;
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.wall-mode-active h3 {
+  font-size: 1.8rem;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.wall-mode-active p,
+.wall-mode-active .wall-text {
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.wall-mode-active .wall-metric {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Wall Mode Indicator Badge */
+.wall-mode-indicator {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 8px 16px;
+  background: rgba(33, 150, 243, 0.3);
+  border: 1px solid #2196f3;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  z-index: 1000;
+}
+
+/* Hide Elements in Wall Mode */
+.wall-mode-active .wall-hide {
+  display: none !important;
+}
+
+/* Scale Elements in Wall Mode */
+.wall-scale {
+  transition: transform 2s ease, padding 2s ease;
+}
+
+/* Incident Cards in Wall Mode */
+.wall-mode-active .incident-card {
+  padding: 32px;
+  margin-bottom: 32px;
+  border-width: 4px;
+  border-radius: 16px;
+}
+
+.wall-mode-active .incident-card .incident-title {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.wall-mode-active .incident-card .incident-meta {
+  font-size: 1.2rem;
+}
+
+/* Map in Wall Mode */
+.wall-mode-active .wall-map {
+  height: 600px;
+  border-radius: 16px;
+  margin: 32px 0;
+}
+
+/* Metric Cards */
+.wall-metric-card {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.wall-mode-active .wall-metric-card {
+  padding: 40px;
+  border-radius: 20px;
+  border-width: 2px;
+}
+
+.wall-metric-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.wall-mode-active .wall-metric-label {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.wall-metric-value {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wall-mode-active .wall-metric-value {
+  font-size: 72px;
+}
+
+/* Incident Rotation Container */
+.incident-rotation-container {
+  position: relative;
+  min-height: 400px;
+}
+
+.incident-rotation-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.incident-rotation-item.active {
+  opacity: 1;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .wall-scale,
+  .wall-system-health,
+  .incident-rotation-item,
+  .wall-metric-value {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  /* Keep essential opacity transitions */
+  .wall-hide {
+    transition: opacity 0.3s ease !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .wall-mode-container {
+    background: #000000;
+  }
+  
+  .wall-system-health {
+    border-width: 3px;
+  }
+  
+  .wall-metric-card {
+    border-width: 2px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .wall-mode-controls,
+  .wall-mode-indicator,
+  .wall-hide {
+    display: none !important;
+  }
+  
+  .wall-mode-container {
+    background: white;
+    color: black;
+  }
+}

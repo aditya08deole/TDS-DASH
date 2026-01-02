@@ -1,5 +1,6 @@
 // Settings Store - Global Calibration Management with API Sync
 import { create } from 'zustand';
+import { authenticatedPost } from '../utils/api';
 
 interface SystemSettings {
   tdsThreshold: number;
@@ -44,7 +45,6 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
           const current = get().settings;
           if (
             current.tdsThreshold !== newSettings.tdsThreshold ||
-            current.tempThreshold !== newSettings.tempThreshold ||
             current.alertEmail !== newSettings.alertEmail ||
             current.refreshInterval !== newSettings.refreshInterval ||
             current.lastModified.getTime() !== newSettings.lastModified.getTime()
@@ -79,30 +79,26 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     };
     
     try {
-      const response = await fetch(`${API_URL}/settings`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(updated),
-      });
+      const data = await authenticatedPost(`${API_URL}/settings`, updated);
       
-      if (response.ok) {
-        const data = await response.json();
-        if (data.status === 'success') {
-          set({ 
-            settings: {
-              ...data.settings,
-              lastModified: new Date(data.settings.lastModified)
-            }
-          });
-          // Also save to localStorage as backup
-          localStorage.setItem('system_settings', JSON.stringify(updated));
-          return;
-        }
+      if (data.status === 'success') {
+        set({ 
+          settings: {
+            ...data.settings,
+            lastModified: new Date(data.settings.lastModified)
+          }
+        });
+        // Also save to localStorage as backup
+        localStorage.setItem('system_settings', JSON.stringify(updated));
+        return;
       }
-    } catch (error) {
-      console.error('Failed to save settings to API, using localStorage only:', error);
+    } catch (error: any) {
+      console.error('Failed to save settings to API:', error);
+      
+      // If it's a permission error, throw it up
+      if (error.response?.status === 403) {
+        throw new Error('Admin permission required to modify settings');
+      }
     }
     
     // Fallback: save to localStorage only

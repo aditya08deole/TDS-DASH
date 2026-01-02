@@ -1,0 +1,325 @@
+/**
+ * Motion System Styling
+ * Disciplined, authoritative motion design
+ */
+
+/* Base Incident Card Styles */
+.motion-incident-card {
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  will-change: opacity, box-shadow, transform;
+}
+
+/* Status-specific opacity */
+.motion-incident-card.status-acknowledged {
+  opacity: 0.7;
+}
+
+.motion-incident-card.status-resolved {
+  opacity: 0.5;
+}
+
+/* Incident Header */
+.incident-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.severity-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.severity-badge {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.severity-badge.severity-minor {
+  background: #4caf50;
+  color: white;
+}
+
+.severity-badge.severity-major {
+  background: #ff9800;
+  color: #000;
+}
+
+.severity-badge.severity-critical {
+  background: #f44336;
+  color: white;
+}
+
+.severity-badge.severity-emergency {
+  background: #b71c1c;
+  color: white;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.status-badge.acknowledged {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-badge.resolved {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.time-stamp {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Incident Body */
+.incident-body {
+  margin-bottom: 12px;
+}
+
+.incident-title {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.location-icon {
+  font-size: 14px;
+}
+
+.location-region {
+  opacity: 0.7;
+}
+
+.affected-devices,
+.confidence-indicator {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.confidence-value {
+  font-weight: 600;
+  color: #2196f3;
+}
+
+.operator-notes {
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.operator-notes ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+
+.operator-notes li {
+  margin: 4px 0;
+}
+
+/* Incident Actions */
+.incident-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.action-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+.acknowledge-btn {
+  background: #2196f3;
+  color: white;
+}
+
+.acknowledge-btn:hover {
+  background: #1976d2;
+}
+
+.resolve-btn {
+  background: #4caf50;
+  color: white;
+}
+
+.resolve-btn:hover {
+  background: #388e3c;
+}
+
+/* Map Marker Styles */
+.motion-map-marker {
+  transition: transform 0.2s ease-out;
+  will-change: opacity, box-shadow;
+}
+
+.motion-map-marker:hover {
+  transform: translate(-50%, -50%) scale(1.2) !important;
+  z-index: 2000 !important;
+}
+
+.motion-map-marker.status-acknowledged {
+  opacity: 0.6;
+}
+
+.motion-map-marker.status-resolved {
+  opacity: 0.3;
+}
+
+/* Location Header Styles */
+.location-header {
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background: #f8f9fa;
+}
+
+.location-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+}
+
+.location-header.critical {
+  will-change: opacity, box-shadow;
+}
+
+.status-indicator {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-indicator.normal {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.critical-indicators {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.emergency-count,
+.critical-count {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.emergency-count {
+  background: rgba(183, 28, 28, 0.15);
+  color: #b71c1c;
+}
+
+.critical-count {
+  background: rgba(244, 67, 54, 0.15);
+  color: #f44336;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .motion-incident-card,
+  .motion-map-marker,
+  .location-header,
+  .action-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  /* Still allow color/opacity changes for communication */
+  .motion-incident-card {
+    transition: background-color 0.2s ease, opacity 0.2s ease !important;
+  }
+}
+
+/* Accessibility: Focus States */
+.motion-incident-card:focus-within {
+  outline: 3px solid #2196f3;
+  outline-offset: 2px;
+}
+
+.action-btn:focus-visible {
+  outline: 3px solid #2196f3;
+  outline-offset: 2px;
+}
+
+/* Print Styles (no animation) */
+@media print {
+  .motion-incident-card,
+  .motion-map-marker,
+  .location-header {
+    animation: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Dark Mode Support (if needed) */
+@media (prefers-color-scheme: dark) {
+  .motion-incident-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .operator-notes {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .location-header {
+    background: #1e1e1e;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .severity-badge,
+  .action-btn {
+    border: 2px solid currentColor;
+  }
+}

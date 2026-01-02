@@ -1,0 +1,256 @@
+/**
+ * Trust Motion Styles
+ * Visual communication of data confidence
+ */
+
+/* Trust Indicator Bar */
+.trust-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trust-indicator-bar {
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+  min-width: 60px;
+}
+
+.trust-indicator-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease-out;
+}
+
+/* Confidence State Colors */
+.confidence-live .trust-indicator-fill {
+  background: linear-gradient(90deg, #4caf50, #66bb6a);
+}
+
+.confidence-delayed .trust-indicator-fill {
+  background: linear-gradient(90deg, #2196f3, #42a5f5);
+}
+
+.confidence-estimated .trust-indicator-fill {
+  background: linear-gradient(90deg, #ff9800, #ffa726);
+}
+
+.confidence-stale .trust-indicator-fill {
+  background: linear-gradient(90deg, #9e9e9e, #bdbdbd);
+}
+
+.confidence-offline .trust-indicator-fill {
+  background: linear-gradient(90deg, #757575, #9e9e9e);
+}
+
+/* Indicator Label */
+.trust-indicator-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Indicator Sizes */
+.trust-indicator-small .trust-indicator-bar {
+  height: 3px;
+  min-width: 40px;
+}
+
+.trust-indicator-small .trust-indicator-label {
+  font-size: 10px;
+}
+
+.trust-indicator-large .trust-indicator-bar {
+  height: 6px;
+  min-width: 100px;
+}
+
+.trust-indicator-large .trust-indicator-label {
+  font-size: 13px;
+}
+
+/* Data Value with Trust Container */
+.data-value-trust-container {
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  position: relative;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.data-value-label {
+  font-size: 12px;
+  color: #757575;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.data-value-main {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.data-value-number {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.data-value-unit {
+  font-size: 16px;
+  color: #757575;
+  font-weight: 500;
+}
+
+.data-value-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.data-value-state {
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.data-value-state.state-live {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.data-value-state.state-delayed {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.data-value-state.state-estimated {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.data-value-state.state-stale {
+  background: #f5f5f5;
+  color: #616161;
+}
+
+.data-value-state.state-offline {
+  background: #fafafa;
+  color: #9e9e9e;
+}
+
+.data-value-frozen {
+  color: #9e9e9e;
+  font-style: italic;
+}
+
+/* Last-Known-Good Badge */
+.trust-last-known-badge {
+  position: absolute;
+  bottom: -8px;
+  right: 12px;
+  background: #ff9800;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+/* Anomaly Icon */
+.trust-anomaly-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 18px;
+  cursor: help;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Confidence State Visual Effects */
+.data-value-trust-container[data-confidence-state="stale"],
+.data-value-trust-container[data-confidence-state="offline"] {
+  position: relative;
+}
+
+.data-value-trust-container[data-confidence-state="stale"]::before,
+.data-value-trust-container[data-confidence-state="offline"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dotted #bdbdbd;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .data-value-trust-container {
+    background: #1e1e1e;
+    border-color: #424242;
+  }
+  
+  .data-value-label {
+    color: #bdbdbd;
+  }
+  
+  .data-value-number {
+    color: #e0e0e0;
+  }
+  
+  .data-value-unit {
+    color: #9e9e9e;
+  }
+  
+  .trust-indicator-bar {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .data-value-trust-container,
+  .trust-indicator-fill,
+  .trust-last-known-badge,
+  .trust-anomaly-icon {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  /* Still allow color changes for communication */
+  .data-value-trust-container {
+    transition: opacity 0.2s ease, background-color 0.2s ease !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .trust-last-known-badge {
+    position: static;
+    display: inline-block;
+    margin-left: 8px;
+  }
+  
+  .trust-anomaly-icon {
+    position: static;
+    display: inline;
+  }
+}

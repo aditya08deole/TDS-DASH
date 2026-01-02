@@ -1,0 +1,111 @@
+/**
+ * Map Motion Styles
+ */
+
+/* Marker Base */
+.motion-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.marker-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 2px solid #666;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+/* Severity Colors */
+.marker-inner.severity-minor {
+  background-color: #4caf50;
+  border-color: #fff;
+}
+
+.marker-inner.severity-major {
+  background-color: #ff9800;
+  border-color: #fff;
+}
+
+.marker-inner.severity-critical {
+  background-color: #f44336;
+  border-color: #fff;
+}
+
+.marker-inner.severity-emergency {
+  background-color: #b71c1c;
+  border-color: #fff;
+}
+
+/* Ripple Effect Element */
+.map-marker-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #2196f3;
+  background: rgba(33, 150, 243, 0.2);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .marker-inner {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  
+  .marker-inner.severity-minor {
+    border-color: #000;
+  }
+  
+  .marker-inner.severity-major {
+    border-color: #000;
+  }
+  
+  .marker-inner.severity-critical {
+    border-color: #000;
+  }
+  
+  .marker-inner.severity-emergency {
+    border-color: #fff;
+  }
+}
+
+/* Light Mode (explicit) */
+@media (prefers-color-scheme: light) {
+  .marker-inner {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    border-color: #fff;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .marker-inner,
+  .leaflet-tile-pane {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .map-marker-ripple {
+    display: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .marker-inner {
+    border-width: 3px;
+  }
+  
+  .map-marker-ripple {
+    border-width: 3px;
+  }
+}

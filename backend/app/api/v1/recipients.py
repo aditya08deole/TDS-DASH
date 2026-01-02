@@ -1,9 +1,10 @@
 """
 Professional Recipients API with SQLite database
 RESTful CRUD operations for email alert recipients
+RBAC: Admin-only for all operations
 """
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Request, status
 from pydantic import BaseModel, EmailStr
 from typing import List
 import uuid
@@ -12,8 +13,10 @@ import logging
 # Import database layer
 try:
     from app.database.db import RecipientDB
+    from app.core.permissions import require_permission, Permission
 except ImportError:
     from database.db import RecipientDB
+    from core.permissions import require_permission, Permission
 
 logger = logging.getLogger(__name__)
 
@@ -51,8 +54,9 @@ async def get_recipients():
 
 
 @router.post("/recipients", response_model=Recipient, status_code=status.HTTP_201_CREATED)
-async def add_recipient(recipient_data: RecipientCreate):
-    """Add a new recipient"""
+@require_permission(Permission.MANAGE_RECIPIENTS)
+async def add_recipient(request: Request, recipient_data: RecipientCreate):
+    """Add a new recipient (Admin only)"""
     try:
         # Check if email already exists
         if RecipientDB.exists(recipient_data.email):
@@ -93,8 +97,9 @@ async def add_recipient(recipient_data: RecipientCreate):
 
 
 @router.delete("/recipients/{recipient_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_recipient(recipient_id: str):
-    """Delete (soft delete) a recipient"""
+@require_permission(Permission.MANAGE_RECIPIENTS)
+async def delete_recipient(request: Request, recipient_id: str):
+    """Delete (soft delete) a recipient (Admin only)"""
     try:
         success = RecipientDB.delete(recipient_id)
         

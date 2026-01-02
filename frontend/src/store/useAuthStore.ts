@@ -1,11 +1,11 @@
 import { create } from 'zustand';
-import AuthService, { User } from '../services/AuthService';
+import { authService, User } from '../services/AuthService';
 
 interface AuthStore {
   user: User | null;
   isAuthenticated: boolean;
   login: (username: string, password: string) => Promise<boolean>;
-  logout: () => void;
+  logout: () => Promise<void>;
   initialize: () => void;
 }
 
@@ -14,21 +14,23 @@ export const useAuthStore = create<AuthStore>((set) => ({
   isAuthenticated: false,
 
   initialize: () => {
-    const user = AuthService.getCurrentUser();
+    const user = authService.getCurrentUser();
     set({ user, isAuthenticated: !!user });
   },
 
   login: async (username: string, password: string) => {
-    const user = await AuthService.login(username, password);
-    if (user) {
+    try {
+      const user = await authService.login({ username, password });
       set({ user, isAuthenticated: true });
       return true;
+    } catch (error) {
+      console.error('Login failed:', error);
+      return false;
     }
-    return false;
   },
 
-  logout: () => {
-    AuthService.logout();
+  logout: async () => {
+    await authService.logout();
     set({ user: null, isAuthenticated: false });
   },
 }));

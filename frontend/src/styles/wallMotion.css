@@ -1,0 +1,160 @@
+/**
+ * Wall Motion Styles
+ */
+
+/* Wall Mode Container */
+.wall-mode-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  background: #fafafa;
+  transition: padding 2s ease-in-out;
+}
+
+.wall-mode-container.wall-mode-active {
+  padding: 40px;
+  background: #000;
+  color: #fff;
+}
+
+/* Wall Header */
+.wall-header {
+  margin-bottom: 32px;
+}
+
+.wall-system-health {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.wall-mode-active .wall-system-health {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Wall Metrics */
+.wall-metrics {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.wall-metric-card {
+  text-align: center;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  min-width: 200px;
+}
+
+.wall-mode-active .wall-metric-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 32px;
+}
+
+.wall-metric-value {
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+/* Wall Content */
+.wall-content {
+  margin-top: 32px;
+}
+
+/* Hide elements in wall mode */
+.wall-hide {
+  transition: opacity 0.8s ease-out;
+}
+
+.wall-mode-active .wall-hide {
+  display: none !important;
+}
+
+/* Scale text in wall mode */
+.wall-scale-text {
+  transition: font-size 2s ease-in-out;
+}
+
+/* Wall Timestamp */
+.wall-timestamp {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  transition: font-size 2s ease-in-out;
+}
+
+.wall-mode-active .wall-timestamp {
+  color: #bdbdbd;
+}
+
+/* Incident Rotation Container */
+.wall-incident-rotation {
+  position: relative;
+  min-height: 400px;
+}
+
+.wall-incident-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  display: none;
+}
+
+.wall-incident-item.active {
+  opacity: 1;
+  display: block;
+}
+
+/* Dark Mode (Wall Mode) Typography */
+.wall-mode-active h1,
+.wall-mode-active h2,
+.wall-mode-active h3 {
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.wall-mode-active p,
+.wall-mode-active span {
+  color: #e0e0e0;
+}
+
+/* High Contrast for Distance Viewing */
+.wall-mode-active {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.wall-mode-active .wall-scale-text {
+  font-weight: 600;
+}
+
+/* Animation Performance */
+.wall-mode-container * {
+  will-change: transform, opacity;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .wall-mode-container,
+  .wall-scale-text,
+  .wall-hide,
+  .wall-timestamp,
+  .wall-system-health {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .wall-mode-toggle {
+    display: none !important;
+  }
+  
+  .wall-mode-container {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 20px !important;
+  }
+}

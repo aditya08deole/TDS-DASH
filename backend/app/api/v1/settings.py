@@ -1,13 +1,15 @@
 """
 Settings API - Global Calibration Management
 Stores settings in JSON file for cross-device sync
+RBAC: Admin-only for modifications
 """
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 from datetime import datetime
 import json
 import os
 from pathlib import Path
+from ...core.permissions import require_permission, Permission
 
 router = APIRouter()
 
@@ -69,11 +71,17 @@ async def get_settings():
     }
 
 @router.post("/settings")
-async def update_settings(settings: SystemSettings):
-    """Update system settings"""
+@require_permission(Permission.CONFIGURE_SETTINGS)
+async def update_settings(request: Request, settings: SystemSettings):
+    """Update system settings (Admin only)"""
     try:
-        # Add timestamp and save
+        # Get user from request state
+        user = getattr(request.state, 'user', {})
+        username = user.get('username', 'unknown')
+        
+        # Add timestamp, modifier info and save
         settings.lastModified = datetime.now().isoformat()
+        settings.modifiedBy = username
         save_settings(settings)
         
         return {

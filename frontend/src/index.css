@@ -1,9 +1,19 @@
+@import './styles/design-tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html, body, #root {
 	height: 100%;
+}
+
+/* Apply design tokens to body */
+body {
+	background-color: var(--bg-primary);
+	color: var(--text-secondary);
+	font-family: var(--font-family-base);
+	transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 /* Premium Glow Animations */

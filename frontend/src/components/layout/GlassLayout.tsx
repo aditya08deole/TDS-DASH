@@ -1,7 +1,11 @@
 import React, { ReactNode } from 'react';
-import { Activity, Settings as SettingsIcon, Database, LogOut, User, Bell, Mail } from 'lucide-react';
+import { Activity, Settings as SettingsIcon, Database, LogOut, User, Mail, Map } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/useAuthStore';
+import { useNavigationStore } from '../../store/useNavigationStore';
+import { usePermissions } from '../../hooks/usePermissions';
+import { RoleIndicator } from './RoleIndicator';
+import { PermissionGate } from './PermissionGate';
 
 interface LayoutProps {
   children: ReactNode;
@@ -9,6 +13,8 @@ interface LayoutProps {
 
 const GlassLayout: React.FC<LayoutProps> = ({ children }) => {
   const { user, logout } = useAuthStore();
+  const { isNavigatorOpen } = useNavigationStore();
+  const { isAdmin } = usePermissions();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -36,16 +42,37 @@ const GlassLayout: React.FC<LayoutProps> = ({ children }) => {
           </div>
 
           <nav className="space-y-2 flex-1">
+            <NavItem to="/map" icon={Map} label="Infrastructure Map" />
             <NavItem to="/dashboard" icon={Activity} label="Live Monitor" />
-            <NavItem to="/history" icon={Database} label="Data Logs" />
-            <NavItem to="/recipients" icon={Mail} label="Email Alerts" />
-            <NavItem to="/settings" icon={SettingsIcon} label="Calibration" />
+            
+            {/* Admin-only navigation items */}
+            <PermissionGate requiredPermissions={['manage_devices']}>
+              <NavItem to="/devices" icon={Database} label="Device Management" isAdminOnly />
+            </PermissionGate>
+            
+            <PermissionGate requiredPermissions={['manage_recipients']}>
+              <NavItem to="/recipients" icon={Mail} label="Email Alerts" isAdminOnly />
+            </PermissionGate>
+            
+            <PermissionGate requiredPermissions={['configure_settings']}>
+              <NavItem to="/settings" icon={SettingsIcon} label="Calibration" isAdminOnly />
+            </PermissionGate>
           </nav>
 
           {/* User Profile Section */}
-          <div className="pt-4 border-t border-[#1F2937]">
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#161E2E]/50 mb-2.5">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#38BDF8] to-[#0EA5E9] rounded-lg flex items-center justify-center flex-shrink-0">
+          <div className="pt-4 border-t border-[#1F2937] space-y-3">
+            {/* Role Indicator */}
+            <RoleIndicator />
+            
+            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#161E2E]/50">
+              <div 
+                className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                style={{
+                  background: isAdmin 
+                    ? 'linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))'
+                    : 'linear-gradient(135deg, var(--status-info-text), #6366F1)'
+                }}
+              >
                 <User className="w-5 h-5 text-white" />
               </div>
               <div className="flex-1 min-w-0">
@@ -55,15 +82,21 @@ const GlassLayout: React.FC<LayoutProps> = ({ children }) => {
             </div>
             <button
               onClick={handleLogout}
-              className="w-full flex items-center gap-3 px-5 py-2.5 rounded-xl bg-[#EF4444]/10 hover:bg-[#EF4444]/20 text-[#EF4444] border border-[#EF4444]/30 hover:border-[#EF4444]/50 transition-all font-bold group"
+              className="w-full flex items-center justify-center gap-3 px-5 py-3 text-[#EF4444] hover:text-[#FCA5A5] hover:bg-[#161E2E] rounded-xl transition-all font-bold"
             >
-              <LogOut className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <LogOut className="w-5 h-5" />
               <span>Logout</span>
             </button>
           </div>
         </aside>
 
-        <main className="flex-1 overflow-y-auto z-10 p-4 lg:p-6">
+        <main 
+          className="flex-1 overflow-auto bg-[#0E1627]/30"
+          style={{
+            marginLeft: isNavigatorOpen ? '320px' : '0',
+            transition: 'margin-left 0.3s ease'
+          }}
+        >
           {children}
         </main>
       </div>
@@ -71,18 +104,33 @@ const GlassLayout: React.FC<LayoutProps> = ({ children }) => {
   );
 };
 
-const NavItem = ({ icon: Icon, label, to }: any) => {
+const NavItem = ({ icon: Icon, label, to, isAdminOnly = false }: any) => {
   const location = useLocation();
   const isActive = location.pathname === to;
+  const { isAdmin } = usePermissions();
 
   return (
-    <Link to={to} className={`w-full flex items-center gap-4 px-5 py-4 rounded-xl transition-all ${
-      isActive
-        ? 'bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/40 shadow-lg shadow-[#38BDF8]/10 font-black'
-        : 'hover:bg-[#161E2E] text-[#9CA3AF] hover:text-[#E5E7EB] font-bold'
-    }`}>
+    <Link 
+      to={to} 
+      className={`w-full flex items-center gap-4 px-5 py-4 rounded-xl transition-all relative ${
+        isActive
+          ? 'bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/40 shadow-lg shadow-[#38BDF8]/10 font-black'
+          : 'hover:bg-[#161E2E] text-[#9CA3AF] hover:text-[#E5E7EB] font-bold'
+      }`}
+    >
       <Icon className="w-6 h-6" />
       <span className="text-base">{label}</span>
+      {isAdminOnly && isAdmin && (
+        <span 
+          className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded"
+          style={{
+            backgroundColor: 'var(--brand-primary-bg)',
+            color: 'var(--brand-primary)'
+          }}
+        >
+          ADMIN
+        </span>
+      )}
     </Link>
   );
 };

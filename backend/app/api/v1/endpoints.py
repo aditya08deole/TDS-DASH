@@ -4,6 +4,10 @@ from app.schemas.sensor import DashboardData
 from app.core.config import settings
 from .recipients import router as recipients_router
 from .settings import router as settings_router
+from .devices import router as devices_router
+from .navigation import router as navigation_router
+from .auth import router as auth_router
+from .incidents import router as incidents_router
 from app.services.email_service import EmailAlertService
 from app.database.db import RecipientDB, AlertLogDB
 import json
@@ -15,8 +19,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 # Include sub-routers
+router.include_router(auth_router, prefix="", tags=["authentication"])
+router.include_router(incidents_router, prefix="", tags=["incidents"])
 router.include_router(recipients_router, prefix="", tags=["recipients"])
 router.include_router(settings_router, prefix="", tags=["settings"])
+router.include_router(devices_router, prefix="", tags=["devices"])
+router.include_router(navigation_router, prefix="", tags=["navigation"])
 
 SETTINGS_FILE = "backend/data/settings.json"
 

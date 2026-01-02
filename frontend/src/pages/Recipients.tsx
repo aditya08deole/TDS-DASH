@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'react-hot-toast';
+import { Shield } from 'lucide-react';
+import { usePermissions } from '../hooks/usePermissions';
+import { authenticatedPost, authenticatedDelete, getAuthHeaders } from '../utils/api';
 import axios from 'axios';
 
 interface Recipient {
@@ -14,10 +17,13 @@ const Recipients: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
+  const { isAdmin } = usePermissions();
 
   const loadRecipients = async () => {
     try {
-      const response = await axios.get('/api/v1/recipients');
+      const response = await axios.get('/api/v1/recipients', {
+        headers: getAuthHeaders()
+      });
       setRecipients(response.data);
     } catch (error) {
       console.error('Failed to load recipients:', error);
@@ -30,6 +36,11 @@ const Recipients: React.FC = () => {
 
   const handleAddRecipient = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!isAdmin) {
+      toast.error('Admin access required');
+      return;
+    }
     
     if (!name.trim() || !email.trim()) {
       toast.error('Please enter both name and email');
@@ -45,7 +56,7 @@ const Recipients: React.FC = () => {
 
     setLoading(true);
     try {
-      await axios.post('/api/v1/recipients', { name, email });
+      await authenticatedPost('/api/v1/recipients', { name, email });
       toast.success(`Added ${name} to recipients list`);
       setName('');
       setEmail('');
@@ -58,10 +69,15 @@ const Recipients: React.FC = () => {
   };
 
   const handleDeleteRecipient = async (id: string, name: string) => {
+    if (!isAdmin) {
+      toast.error('Admin access required');
+      return;
+    }
+    
     if (!confirm(`Remove ${name} from recipients list?`)) return;
 
     try {
-      await axios.delete(`/api/v1/recipients/${id}`);
+      await authenticatedDelete(`/api/v1/recipients/${id}`);
       toast.success(`Removed ${name} from recipients list`);
       loadRecipients();
     } catch (error) {
@@ -74,7 +90,20 @@ const Recipients: React.FC = () => {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Email Recipients</h1>
+          <div className="flex items-center gap-3 mb-2">
+            <h1 className="text-4xl font-bold text-white">Email Recipients</h1>
+            <div 
+              className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold"
+              style={{
+                backgroundColor: 'var(--brand-primary-bg)',
+                color: 'var(--brand-primary)',
+                border: '1px solid var(--brand-primary)'
+              }}
+            >
+              <Shield className="w-3.5 h-3.5" />
+              ADMIN ONLY
+            </div>
+          </div>
           <p className="text-gray-400">Manage email recipients for automated TDS alerts</p>
         </div>
 

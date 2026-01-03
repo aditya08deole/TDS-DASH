@@ -4,20 +4,42 @@
   "installCommand": "cd frontend && npm install",
   "rewrites": [
     {
-      "source": "/api/v1/:path*",
-      "destination": "/api/index.py"
+      "source": "/api/health",
+      "destination": "/api/health.py"
     },
     {
-      "source": "/api/clerk/:path*",
-      "destination": "https://api.clerk.dev/:path*"
+      "source": "/api/check-alerts",
+      "destination": "/api/check-alerts.py"
     },
     {
-      "source": "/api/auth/:path*",
-      "destination": "/api/auth/:path*"
+      "source": "/api/sensor-data",
+      "destination": "/api/sensor-data.py"
+    },
+    {
+      "source": "/api/alert-config",
+      "destination": "/api/alert-config.py"
+    },
+    {
+      "source": "/api/alert-history",
+      "destination": "/api/alert-history.py"
+    },
+    {
+      "source": "/api/recipients",
+      "destination": "/api/recipients.py"
+    },
+    {
+      "source": "/api/users",
+      "destination": "/api/users.py"
     },
     {
       "source": "/(.*)",
       "destination": "/"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/periodic-alerts.py",
+      "schedule": "*/15 * * * *"
     }
   ],
   "headers": [
